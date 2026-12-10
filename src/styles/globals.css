@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cosmic-bg: #080714;
+  --color-cosmic-secondary: #100D24;
+  --color-cosmic-card: #17112B;
+  --color-cosmic-elevated: #21183B;
+  --color-cosmic-violet: #8B5CF6;
+  --color-cosmic-violet-light: #C4B5FD;
+  --color-cosmic-cyan: #67E8F9;
+  --color-cosmic-pink: #F0ABFC;
+  --color-cosmic-text: #F5F3FF;
+  --color-cosmic-muted: #A5A0B8;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  color: #F5F3FF;
+  background-color: #080714;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #080714;
+  color: #F5F3FF;
+  overflow-x: clip;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a:any-link, button, input, textarea):focus-visible {
+  outline: 2px solid #67E8F9;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #F5F3FF;
+}
+
+/* Visually hidden utility for skip link and screen reader context */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Shared responsive layout container & section rhythm */
+.cosmic-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 22px;
+}
+
+@media (min-width: 768px) {
+  .cosmic-container {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cosmic-container {
+    padding-inline: 48px;
+  }
+}
+
+.cosmic-section {
+  padding-block: 64px;
+}
+
+@media (min-width: 768px) {
+  .cosmic-section {
+    padding-block: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cosmic-section {
+    padding-block: 96px;
+  }
+}
+
+/* Cosmic glass & card surfaces */
+.cosmic-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(33, 24, 59, 0.72) 0%,
+    rgba(23, 17, 43, 0.88) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.cosmic-card {
+  background: linear-gradient(
+    155deg,
+    rgba(33, 24, 59, 0.85) 0%,
+    rgba(16, 13, 36, 0.94) 100%
+  );
+  border: 1px solid rgba(196, 181, 253, 0.16);
+  box-shadow:
+    0 20px 50px -20px rgba(8, 7, 20, 0.9),
+    inset 0 1px 0 rgba(245, 243, 255, 0.08);
+}
+
+/* 3D luminous spheres (CSS-only, compositor-friendly) */
+.cosmic-sphere-violet {
+  background: radial-gradient(
+    circle at 30% 28%,
+    #F5F3FF 0%,
+    #F0ABFC 22%,
+    #8B5CF6 58%,
+    #2E1A6B 85%,
+    #120B2B 100%
+  );
+  box-shadow:
+    inset -10px -14px 28px rgba(10, 6, 30, 0.75),
+    inset 6px 6px 18px rgba(245, 243, 255, 0.55),
+    0 0 45px rgba(139, 92, 246, 0.42),
+    0 0 90px rgba(240, 171, 252, 0.22);
+}
+
+.cosmic-sphere-cyan {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #FFFFFF 0%,
+    #67E8F9 26%,
+    #6366F1 62%,
+    #1E1B4B 88%,
+    #0B0A1F 100%
+  );
+  box-shadow:
+    inset -8px -12px 24px rgba(8, 7, 20, 0.75),
+    inset 5px 5px 14px rgba(255, 255, 255, 0.65),
+    0 0 40px rgba(103, 232, 249, 0.35),
+    0 0 80px rgba(139, 92, 246, 0.24);
+}
+
+.cosmic-sphere-pink {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #FFF7FF 0%,
+    #F0ABFC 30%,
+    #A855F7 66%,
+    #3B0764 92%,
+    #160829 100%
+  );
+  box-shadow:
+    inset -6px -10px 20px rgba(15, 7, 32, 0.75),
+    inset 4px 4px 12px rgba(255, 255, 255, 0.6),
+    0 0 36px rgba(240, 171, 252, 0.42);
+}
+
+/* Gentle floating motion, opted in only when reduced motion is not requested */
+@keyframes cosmic-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes cosmic-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(2deg);
+  }
+}
+
+@keyframes cosmic-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cosmic-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cosmic-float 7s ease-in-out infinite;
+  }
+}
+
+.animate-cosmic-float-delayed {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cosmic-float 9s ease-in-out 1.8s infinite;
+  }
+}
+
+.animate-cosmic-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cosmic-float-slow 11s ease-in-out infinite;
+  }
+}
+
+.animate-cosmic-orbit {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cosmic-orbit-spin 42s linear infinite;
+  }
+}

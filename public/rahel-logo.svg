@@ -1,0 +1,38 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="violet-grad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#D946EF"/>
+    </linearGradient>
+
+    <filter id="violet-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feFlood flood-color="#A855F7" flood-opacity="0.55" result="glowColor"/>
+      <feComposite in="glowColor" in2="blur" operator="in" result="softGlow"/>
+      <feMerge>
+        <feMergeNode in="softGlow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g fill="url(#violet-grad)" filter="url(#violet-glow)">
+    <polygon points="154,218 186,256 186,386 154,386"/>
+    <rect x="202" y="366" width="54" height="20" rx="2"/>
+    <polygon points="224,174 260,174 296,210 260,246 244,230 264,210 244,190"/>
+    <path d="
+      M 274 264
+      A 64 64 0 0 0 274 160
+      L 202 160
+      C 188 160 182 175 191 186
+      L 354 386
+      L 312 386
+      L 166 207
+      C 144 180 163 128 202 128
+      L 274 128
+      A 96 96 0 0 1 296 294
+      Z"/>
+  </g>
+</svg>
