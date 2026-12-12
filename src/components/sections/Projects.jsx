@@ -117,19 +117,19 @@ function ScreenshotPreview({ project }) {
 
   if (hasImage) {
     return (
-      <div className="flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#C4B5FD]/20 bg-[#0B091A] p-2.5 shadow-2xl sm:min-h-[240px] sm:p-3.5">
+      <div className="flex w-full items-center justify-center overflow-hidden rounded-lg border border-[#C4B5FD]/20 bg-[#0B091A] shadow-xl">
         <img
           src={project.screenshotPath}
           alt={`${project.name} application screenshot`}
           onError={() => setImgError(true)}
-          className="h-auto max-h-[420px] w-full rounded-xl object-contain"
+          className="h-auto max-h-[340px] w-full object-contain"
         />
       </div>
     )
   }
 
   return (
-    <div className="flex aspect-[16/10] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[#C4B5FD]/25 bg-gradient-to-br from-[#21183B]/75 via-[#140F29]/90 to-[#080714] p-6 text-center">
+    <div className="flex aspect-[16/10] max-h-[340px] w-full flex-col items-center justify-center rounded-lg border border-dashed border-[#C4B5FD]/25 bg-gradient-to-br from-[#21183B]/75 via-[#140F29]/90 to-[#080714] p-5 text-center">
       <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#C4B5FD]/25 bg-[#17112B] text-[#C4B5FD]">
         <ImageIcon size={22} aria-hidden="true" />
       </div>
@@ -197,7 +197,7 @@ function Projects() {
           </h2>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {projects.map((project, index) => {
             const isReversed = index % 2 === 1
             const isInProgress = project.status === 'In Progress'
@@ -223,15 +223,21 @@ function Projects() {
                   }`}
                 />
 
-                <div className="relative z-10 grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:p-10">
+                <div
+                  className={`relative z-10 grid items-center gap-6 p-5 sm:p-6 lg:gap-8 lg:p-7 ${
+                    isReversed
+                      ? 'lg:grid-cols-[1.15fr_0.95fr]'
+                      : 'lg:grid-cols-[0.95fr_1.15fr]'
+                  }`}
+                >
                   <div className={isReversed ? 'lg:order-2' : ''}>
                     {renderProjectVisual(project)}
                   </div>
 
                   <div className={isReversed ? 'lg:order-1' : ''}>
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium ${
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
                           isInProgress
                             ? 'border-[#F0ABFC]/35 bg-[#F0ABFC]/10 text-[#F0ABFC]'
                             : 'border-[#67E8F9]/30 bg-[#67E8F9]/10 text-[#67E8F9]'
@@ -244,33 +250,33 @@ function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#F5F3FF] sm:text-3xl lg:text-4xl">
+                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#F5F3FF] sm:text-3xl">
                       {project.name}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-relaxed text-[#A5A0B8] sm:text-base">
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#A5A0B8] sm:text-[15px]">
                       {project.description}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-[#C4B5FD]/15 bg-[#080714]/60 px-3 py-1 font-mono text-[11px] text-[#C4B5FD] sm:text-xs"
+                          className="rounded-full border border-[#C4B5FD]/15 bg-[#080714]/60 px-2.5 py-1 font-mono text-[11px] text-[#C4B5FD]"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center gap-2.5">
                       <button
                         type="button"
                         onClick={(e) => handleOpenDetails(project, e)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] px-5 py-2.5 text-sm font-semibold text-[#F5F3FF] shadow-[0_0_24px_rgba(139,92,246,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(139,92,246,0.55)]"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] px-4 py-2 text-xs font-semibold text-[#F5F3FF] shadow-[0_0_20px_rgba(139,92,246,0.35)] transition hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(139,92,246,0.55)] sm:text-sm"
                       >
                         <span>View Details</span>
-                        <ArrowUpRight size={15} aria-hidden="true" />
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </button>
 
                       {project.liveUrl && (
@@ -278,10 +284,10 @@ function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C4B5FD]/25 bg-[#17112B] px-5 py-2.5 text-sm font-semibold text-[#F5F3FF] transition hover:border-[#67E8F9]/60 hover:text-[#67E8F9]"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#C4B5FD]/25 bg-[#17112B] px-4 py-2 text-xs font-semibold text-[#F5F3FF] transition hover:border-[#67E8F9]/60 hover:text-[#67E8F9] sm:text-sm"
                         >
                           <span>Live Demo</span>
-                          <ExternalLink size={14} aria-hidden="true" />
+                          <ExternalLink size={13} aria-hidden="true" />
                         </a>
                       )}
 
@@ -290,9 +296,9 @@ function Projects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#C4B5FD]/25 bg-[#17112B] px-5 py-2.5 text-sm font-semibold text-[#F5F3FF] transition hover:border-[#67E8F9]/60 hover:text-[#67E8F9]"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#C4B5FD]/25 bg-[#17112B] px-4 py-2 text-xs font-semibold text-[#F5F3FF] transition hover:border-[#67E8F9]/60 hover:text-[#67E8F9] sm:text-sm"
                         >
-                          <FaGithub size={15} aria-hidden="true" />
+                          <FaGithub size={14} aria-hidden="true" />
                           <span>GitHub</span>
                         </a>
                       )}

@@ -1,26 +1,44 @@
-import { Code2, Database, Server, Wrench } from 'lucide-react'
+import {
+  Cloud,
+  Code2,
+  Database,
+  Globe,
+  KeyRound,
+  Mail,
+  Server,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react'
 import { FaCss3Alt } from 'react-icons/fa'
 import {
-  SiHtml5,
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-  SiNodedotjs,
+  SiAxios,
   SiExpress,
-  SiMongodb,
   SiGit,
   SiGithub,
+  SiHtml5,
+  SiJavascript,
+  SiJsonwebtokens,
+  SiMongodb,
+  SiNodedotjs,
   SiPostman,
+  SiReact,
+  SiReactrouter,
+  SiRender,
+  SiTailwindcss,
+  SiVercel,
   SiVite,
+  SiZod,
 } from 'react-icons/si'
 import { motion, useReducedMotion } from 'motion/react'
 import { skillCategories } from '../../data/skills'
 
 const categoryIcons = {
-  'Frontend Development': Code2,
-  'Backend Development': Server,
+  Frontend: Code2,
+  'Backend & Authentication': ShieldCheck,
   Database: Database,
-  'Tools & Workflow': Wrench,
+  'Deployment & Hosting': Cloud,
+  'APIs & Services': Globe,
+  'Development Tools': Wrench,
 }
 
 const skillIcons = {
@@ -28,12 +46,20 @@ const skillIcons = {
   CSS: FaCss3Alt,
   JavaScript: SiJavascript,
   React: SiReact,
+  'React Router': SiReactrouter,
   'Tailwind CSS': SiTailwindcss,
+  Axios: SiAxios,
   'Node.js': SiNodedotjs,
   'Express.js': SiExpress,
-  MongoDB: SiMongodb,
-  Mongoose: Database,
   'REST APIs': Server,
+  'JWT Authentication': SiJsonwebtokens,
+  Zod: SiZod,
+  MongoDB: SiMongodb,
+  'MongoDB Atlas': SiMongodb,
+  Mongoose: Database,
+  Vercel: SiVercel,
+  Render: SiRender,
+  'Brevo API': Mail,
   Git: SiGit,
   GitHub: SiGithub,
   'VS Code': Code2,
@@ -48,10 +74,10 @@ function Skills() {
     shouldReduceMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, amount: 0.15 },
-          transition: { duration: 0.5, delay },
+          transition: { duration: 0.45, delay },
         }
 
   return (
@@ -111,38 +137,38 @@ function Skills() {
           </div>
         </motion.div>
 
-        {/* Compact Icon + Label Skill Cards */}
+        {/* Organized 6-category Skills Grid */}
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {skillCategories.map((category, index) => {
-            const CategoryIcon = categoryIcons[category.title] ?? Code2
+            const CategoryIcon = categoryIcons[category.title] ?? KeyRound
 
             return (
               <motion.article
                 key={category.title}
-                {...reveal(0.05 * index)}
+                {...reveal(0.04 * index)}
                 className="cosmic-card rounded-3xl p-6 transition hover:border-[#8B5CF6]/45"
               >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#C4B5FD]/20 bg-[#8B5CF6]/15 text-[#C4B5FD]">
+                <div className="flex items-center gap-3 border-b border-[#C4B5FD]/12 pb-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C4B5FD]/25 bg-[#8B5CF6]/15 text-[#67E8F9]">
                     <CategoryIcon size={18} aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#F5F3FF]">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-[#F5F3FF] sm:text-xl">
                     {category.title}
                   </h3>
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-2.5">
+                <div className="mt-5 flex flex-wrap gap-3">
                   {category.skills.map((skill) => {
                     const SkillIcon = skillIcons[skill] ?? Code2
 
                     return (
                       <span
                         key={skill}
-                        className="inline-flex items-center gap-2 rounded-full border border-[#C4B5FD]/18 bg-[#080714]/65 px-3.5 py-1.5 text-sm font-medium text-[#F5F3FF] transition hover:border-[#67E8F9]/50 hover:text-[#67E8F9]"
+                        className="inline-flex items-center gap-2.5 rounded-full border border-[#C4B5FD]/22 bg-[#080714]/70 px-4 py-2 text-[15px] font-medium text-[#F5F3FF] transition hover:border-[#67E8F9]/55 hover:text-[#67E8F9] sm:px-5 sm:py-2.5 sm:text-base"
                       >
                         <SkillIcon
-                          size={14}
-                          className="text-[#C4B5FD]"
+                          size={18}
+                          className="shrink-0 text-[#C4B5FD]"
                           aria-hidden="true"
                         />
                         <span>{skill}</span>

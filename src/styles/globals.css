@@ -25,6 +25,11 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,7 +83,7 @@ a {
 /* Shared responsive layout container & section rhythm */
 .cosmic-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1260px;
   margin-inline: auto;
   padding-inline: 22px;
 }
@@ -91,7 +96,13 @@ a {
 
 @media (min-width: 1024px) {
   .cosmic-container {
-    padding-inline: 48px;
+    padding-inline: 52px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cosmic-container {
+    padding-inline: 84px;
   }
 }
 

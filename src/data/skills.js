@@ -1,23 +1,40 @@
-
 export const skillCategories = [
   {
-    title: 'Frontend Development',
-    description: 'Building responsive and interactive user interfaces.',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'],
+    title: 'Frontend',
+    skills: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'React Router',
+      'Tailwind CSS',
+      'Axios',
+    ],
   },
   {
-    title: 'Backend Development',
-    description: 'Building server-side applications and APIs.',
-    skills: ['Node.js', 'Express.js', 'REST APIs'],
+    title: 'Backend & Authentication',
+    skills: [
+      'Node.js',
+      'Express.js',
+      'REST APIs',
+      'JWT Authentication',
+      'Zod',
+    ],
   },
   {
     title: 'Database',
-    description: 'Working with data storage and management.',
-    skills: ['MongoDB', 'Mongoose'],
+    skills: ['MongoDB', 'MongoDB Atlas', 'Mongoose'],
   },
   {
-    title: 'Tools & Workflow',
-    description: 'Tools I use to develop and manage projects.',
+    title: 'Deployment & Hosting',
+    skills: ['Vercel', 'Render'],
+  },
+  {
+    title: 'APIs & Services',
+    skills: ['Brevo API'],
+  },
+  {
+    title: 'Development Tools',
     skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'Vite'],
   },
 ]

@@ -120,7 +120,7 @@ function Navbar() {
             href="#contact"
             className="hidden min-h-[40px] items-center gap-1.5 rounded-full border border-[#C4B5FD]/25 bg-gradient-to-r from-[#8B5CF6]/25 to-[#F0ABFC]/15 px-4 py-2 text-xs font-semibold tracking-wide text-[#F5F3FF] transition hover:border-[#67E8F9]/50 hover:shadow-[0_0_24px_rgba(139,92,246,0.35)] sm:inline-flex"
           >
-            <span>Hire Me</span>
+            <span>Contact Me</span>
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
 

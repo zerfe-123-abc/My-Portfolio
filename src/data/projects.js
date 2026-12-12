@@ -152,8 +152,8 @@ export const projects = [
     liveUrl: null,
     githubUrl: null,
     previewType: 'screenshot',
-    screenshotPath: '/images/projects/moviehub.png',
-    screenshotHint: 'public/images/projects/moviehub.png',
+    screenshotPath: '/images/projects/movieHub.png',
+    screenshotHint: 'public/images/projects/movieHub.png',
     caseStudy: {
       overview:
         'MovieHub is a React movie discovery application that integrates with the TMDB API so users can browse titles, search for movies, view movie details, and save favorites.',

@@ -9,7 +9,7 @@ function SocialRail() {
   return (
     <aside
       aria-label="Quick navigation and social links"
-      className="fixed left-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-[#C4B5FD]/20 bg-[#17112B]/65 px-2 py-3.5 shadow-[0_12px_40px_rgba(8,7,20,0.75)] backdrop-blur-xl xl:flex"
+      className="fixed left-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-[#C4B5FD]/20 bg-[#17112B]/65 px-2 py-3.5 shadow-[0_12px_40px_rgba(8,7,20,0.75)] backdrop-blur-xl xl:flex"
     >
       <a
         href="#home"
